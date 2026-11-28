@@ -57,12 +57,16 @@ This file contains unit tests to validate your implementations. You do not need 
 
 ## 🛠 Task 3: Develop, Test, and Refine the Code
 
+
 ### Setup
 
 1. **Fork and Clone**
+
    ```bash
-   git clone https://github.com/your-org/binary-tree-lab.git
+   git clone https://github.com/Abraham-z14/binary-tree-lab.git
    cd binary-tree-lab
+   ```
+
 
 ## Open and Run
 
@@ -70,7 +74,49 @@ Open the project in your Python-friendly IDE (such as VSCode, PyCharm, or Replit
 
 ---
 
-## Implementation Details
+
+## Implementation Notes
+
+### Maximum Depth
+
+The primary algorithm recursively calculates the depth
+of the left and right subtrees and returns the larger
+depth plus one.
+
+- Time complexity: O(n)
+- Auxiliary space complexity: O(h)
+
+### Lowest Common Ancestor
+
+The algorithm uses BST ordering to recursively navigate
+toward the lowest shared ancestor.
+
+- Time complexity: O(h)
+- Recursive auxiliary space complexity: O(h)
+
+Here, n represents the number of nodes and h represents
+the height of the tree.
+
+### Deep Tree Handling
+
+Both functions include an iterative fallback when Python
+raises RecursionError. Maximum depth uses an explicit
+stack, while lowest common ancestor uses iterative BST
+navigation.
+
+This allows the implementation to handle deeply skewed
+trees without modifying Python's global recursion limit.
+
+### Verification
+
+- All supplied unit tests passed.
+- Maximum depth verified with a 10,000-node skewed tree.
+- Deep lowest common ancestor verified.
+- Root ancestor and reversed target order verified.
+
+The LCA function assumes both target nodes exist in a
+valid binary search tree.
+
 
 The starter code includes function definitions for `max_depth` and `lowest_common_ancestor`, each containing a `pass` statement. These placeholders indicate where you should implement your logic.
 
@@ -115,7 +161,7 @@ The starter code includes function definitions for `max_depth` and `lowest_commo
 To validate your code, run the test suite with:
 
 ```bash
-python binary_tree_tests.py
+python3 binary_tree_tests.py
 ```
 Make sure all tests pass before submission.
 
@@ -123,7 +169,7 @@ Make sure all tests pass before submission.
    - Commit your work regularly.
    - Push to your feature branch.
    - Open a Pull Request (PR).
-   - Merge to `main` after review.
+   - Merge to `master` after review.
 
 ---
 
